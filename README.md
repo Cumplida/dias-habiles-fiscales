@@ -1,24 +1,60 @@
-# dias-habiles-fiscales
+<!-- cumplida:cabecera -->
+<p align="center">
+  <a href="https://cumplida.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/marca/logo-oscuro.svg">
+      <img src=".github/marca/logo-claro.svg" alt="Cumplida" width="176">
+    </picture>
+  </a>
+</p>
+
+<h1 align="center">dias-habiles-fiscales</h1>
+
+<p align="center">Cuenta plazos fiscales en días hábiles conforme al artículo 12 del CFF, con los días inhábiles del SAT. JavaScript y Python.</p>
+
+<p align="center">
+  <a href="https://github.com/Cumplida/dias-habiles-fiscales/actions/workflows/ci.yml"><img alt="Pruebas" src="https://img.shields.io/github/actions/workflow/status/Cumplida/dias-habiles-fiscales/ci.yml?branch=main&label=pruebas&style=flat-square&labelColor=67645c&color=1a2b4a"></a>
+  <a href="https://github.com/Cumplida/dias-habiles-fiscales/blob/main/LICENSE"><img alt="Licencia" src="https://img.shields.io/badge/licencia-MIT-1a2b4a?style=flat-square&labelColor=67645c"></a>
+  <a href="https://github.com/Cumplida/dias-habiles-fiscales/blob/main/CHANGELOG.md"><img alt="Versión" src="https://img.shields.io/github/package-json/v/Cumplida/dias-habiles-fiscales?filename=js%2Fpackage.json&label=versi%C3%B3n&style=flat-square&labelColor=67645c&color=1a2b4a"></a>
+</p>
+
+<p align="center">
+  <a href="https://cumplida.github.io/dias-habiles-fiscales/">Demostración en línea</a> ·
+  <a href="#fundamento-legal">Fundamento legal</a> ·
+  <a href="#cómo-citar">Cómo citar</a>
+</p>
+<!-- /cumplida:cabecera -->
+
+## Para qué sirve y para quién
 
 Cuenta plazos fiscales de México en días hábiles conforme al artículo 12 del Código Fiscal de la Federación, con los
 días inhábiles y las vacaciones del SAT que publica cada año la Resolución Miscelánea Fiscal, y dice qué días no contó
 y por qué. Para el fiscalista o el despacho que necesita saber cuándo vence un requerimiento o un recurso, y para quien
 programa un sistema que lleva esos plazos.
 
-**Demostración en línea, sin instalar nada:**
-[cumplida.github.io/dias-habiles-fiscales](https://cumplida.github.io/dias-habiles-fiscales/). Todo corre en su
-navegador.
-
-## Uso
+## Uso en cinco líneas
 
 ```js
 import { plazoDesdeNotificacion } from 'dias-habiles-fiscales';
-
 const r = plazoDesdeNotificacion('2026-03-26', 30);   // recurso de revocación, CFF 121
-r.surteEfectos;   // '2026-03-27'
-r.vence;          // '2026-05-14'
+r.surteEfectos;       // '2026-03-27'
+r.vence;              // '2026-05-14'
 r.inhabilesSaltados;  // cada día que no contó, con su motivo y su fundamento
 ```
+
+### Instalación
+
+Los paquetes todavía no se publican en npm ni en PyPI. Mientras tanto se instalan desde este repositorio:
+
+```sh
+git clone https://github.com/Cumplida/dias-habiles-fiscales.git && npm install ./dias-habiles-fiscales/js   # JavaScript
+pip install "git+https://github.com/Cumplida/dias-habiles-fiscales.git#subdirectory=python"                 # Python
+```
+
+JavaScript corre en Node 18 o posterior y en el navegador, sin dependencias. Python (3.10 o posterior) usa sólo la
+biblioteca estándar.
+
+### Python
 
 ```python
 from dias_habiles_fiscales import es_dia_habil, sumar_dias_habiles
@@ -27,11 +63,18 @@ es_dia_habil("2026-04-02")["motivos"][0]["descripcion"]   # 'Días inhábiles pa
 sumar_dias_habiles("2026-07-15", 5)["vence"]              # '2026-08-05' (cruza las vacaciones de julio)
 ```
 
+### Línea de comandos
+
 ```sh
 npx dias-habiles-fiscales notificacion 2026-03-26 30
 npx dias-habiles-fiscales vence 2026-01-17 --declaracion    # día 17 en sábado: lunes 19
 python -m dias_habiles_fiscales inhabiles 2026
 ```
+
+## Demostración en línea
+
+[cumplida.github.io/dias-habiles-fiscales](https://cumplida.github.io/dias-habiles-fiscales/): elija el cálculo, la
+fecha y los días, y vea el vencimiento con cada día que no se contó y su fundamento. Todo corre en su navegador.
 
 ## Funciones
 
@@ -65,7 +108,7 @@ treinta días siguientes a aquél en que haya surtido efectos su notificación»
 
 Vence el **jueves 14 de mayo de 2026**. Es uno de los casos de [`casos.json`](casos.json).
 
-## Fundamento
+## Fundamento legal
 
 Textos leídos el 1 de diciembre de 2026 en la [Biblioteca fiscal de Cumplida](https://github.com/Cumplida/biblioteca-fiscal-mcp)
 (edición abierta, `https://mcp.cumplida.com/mcp`, herramientas `leer_disposicion` y `que_cambio_en_la_norma`):
@@ -86,7 +129,7 @@ Textos leídos el 1 de diciembre de 2026 en la [Biblioteca fiscal de Cumplida](h
 Sobre el 1 de diciembre: hubo transmisión del Poder Ejecutivo ese día hasta 2018. En 2024 la transmisión fue el 1 de
 octubre, y la RMF para 2024 declaró inhábil ese día «en sustitución del 1o. de diciembre de 2024»; así está en los datos.
 
-## Límites (qué no hace)
+## Límites
 
 - **Datos del SAT sólo de 2022 a 2026.** Para otro año, la biblioteca descuenta sábados, domingos y los días del
   artículo 12, y lo avisa en `avisos`. No estima ni copia días de un año a otro.
@@ -115,18 +158,10 @@ cd python && python -m unittest discover -s tests
 python3 herramientas/sincronizar.py   # después de editar datos/: los copia a los paquetes y a docs/lib
 ```
 
-Las dos versiones corren la misma batería, [`casos.json`](casos.json). Detalles en [`CONTRIBUTING.md`](CONTRIBUTING.md).
-Licencia [MIT](LICENSE).
+Las dos versiones corren la misma batería, [`casos.json`](casos.json). Cómo contribuir:
+[`CONTRIBUTING.md`](CONTRIBUTING.md). Soporte: [`SUPPORT.md`](SUPPORT.md). Seguridad: [`SECURITY.md`](SECURITY.md).
 
----
-
-**Hecho por [Cumplida](https://cumplida.com).** Cumplida es software de auditoría y cumplimiento fiscal para despachos
-contables de México: con la e.firma de cada cliente descarga del SAT sus CFDI y declaraciones y los concilia todos los
-días para decirle al despacho qué falta, qué no cuadra y qué riesgo tiene.
-
----
-
-### English summary
+## English summary
 
 `dias-habiles-fiscales` computes Mexican tax deadlines in business days under article 12 of the Federal Tax Code (CFF):
 weekends, the statutory holidays with their movable Mondays, and SAT's non-working days and general vacation periods
@@ -134,5 +169,26 @@ published each year in rule 2.1.6 of the Miscelánea Fiscal (2022–2026, each w
 adds N business days, counts days between dates, handles deadlines running from a notice (CFF 135), fixed-date and
 monthly deadlines, and tells you which days were skipped and why. Years without published data are flagged, never
 guessed. Zero dependencies; npm package (ESM + types), Python package (standard library), CLI and an in-browser demo at
-[cumplida.github.io/dias-habiles-fiscales](https://cumplida.github.io/dias-habiles-fiscales/). MIT licensed. Made by
-[Cumplida](https://cumplida.com).
+[cumplida.github.io/dias-habiles-fiscales](https://cumplida.github.io/dias-habiles-fiscales/). The packages are not yet
+on npm or PyPI; install them from this repository. MIT licensed. Made by [Cumplida](https://cumplida.com).
+
+<!-- cumplida:pie -->
+---
+
+## Sobre Cumplida
+
+Cumplida es software de auditoría y cumplimiento fiscal para despachos contables de México. Con la e.firma de cada cliente descarga del SAT sus CFDI y declaraciones y los concilia todos los días para decirle al despacho qué falta, qué no cuadra y qué riesgo tiene.
+
+[cumplida.com](https://cumplida.com) · [Biblioteca fiscal](https://cumplida.com/biblioteca) · [Días inhábiles del SAT](https://cumplida.com/plazos/dias-inhabiles) · [Todas las herramientas abiertas](https://github.com/Cumplida) · [hola@cumplida.com](mailto:hola@cumplida.com)
+
+### Otras herramientas abiertas de Cumplida
+
+| Repositorio | Qué hace | Para quién |
+| --- | --- | --- |
+| [biblioteca-fiscal-mcp](https://github.com/Cumplida/biblioteca-fiscal-mcp) | Ley fiscal y jurisprudencia de México por MCP, vigentes a una fecha y listas para citar. Sin cuenta, sólo lectura. | Asistentes de inteligencia artificial |
+| [rfc-mx](https://github.com/Cumplida/rfc-mx) | Valida RFC y CURP con su dígito verificador y explica por qué no son válidos. JavaScript, Python y línea de comandos. | Contadores y fiscalistas · Quienes programan |
+| [recargos-y-actualizacion](https://github.com/Cumplida/recargos-y-actualizacion) | Calcula la actualización y los recargos de una contribución (CFF 17-A y 21) con el INPC y las tasas oficiales. JavaScript y Python. | Contadores y fiscalistas · Quienes programan |
+| [datos-fiscales-mx](https://github.com/Cumplida/datos-fiscales-mx) | Datos fiscales de fuente oficial en JSON y CSV: Plan Maestro 2026, INPC, tasas de recargos y tarifa del RESICO. | Contadores y fiscalistas · Quienes programan |
+
+<sub>© 2026 Cumplida · Zapopan, Jalisco, México · Licencia de este repositorio: [MIT](LICENSE) · No constituye asesoría fiscal ni legal.</sub>
+<!-- /cumplida:pie -->
