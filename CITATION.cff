@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si usa este software, por favor cítelo así."
+title: "dias-habiles-fiscales: plazos fiscales en días hábiles (artículo 12 del CFF)"
+abstract: "Cuenta plazos fiscales en días hábiles conforme al artículo 12 del Código Fiscal de la Federación y los días inhábiles y vacaciones del SAT publicados en la regla 2.1.6 de la RMF."
+type: software
+authors:
+  - name: "Cumplida"
+    website: "https://cumplida.com"
+    email: "hola@cumplida.com"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/Cumplida/dias-habiles-fiscales"
+url: "https://cumplida.github.io/dias-habiles-fiscales/"
+keywords:
+  - "días hábiles"
+  - "plazos"
+  - "CFF 12"
+  - "SAT"
+  - "RMF 2.1.6"
+  - "México"

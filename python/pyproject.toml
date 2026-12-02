@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dias-habiles-fiscales"
+version = "0.1.0"
+description = "Plazos fiscales de México en días hábiles conforme al artículo 12 del CFF, con los días inhábiles y vacaciones del SAT de la regla 2.1.6 de la RMF. Sin dependencias."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Cumplida", email = "hola@cumplida.com" }]
+keywords = ["dias habiles", "plazos", "sat", "mexico", "cff", "fiscal"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Spanish",
+  "Operating System :: OS Independent",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Cumplida/dias-habiles-fiscales"
+Demostracion = "https://cumplida.github.io/dias-habiles-fiscales/"
+Issues = "https://github.com/Cumplida/dias-habiles-fiscales/issues"
+
+[project.scripts]
+dias-habiles-fiscales = "dias_habiles_fiscales.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dias_habiles_fiscales = ["datos/*.json"]

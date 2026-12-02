@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Días hábiles fiscales</title>
+<meta name="description" content="Cuente plazos fiscales en días hábiles conforme al artículo 12 del Código Fiscal de la Federación y los días inhábiles y vacaciones del SAT. Le dice qué días no contó y por qué. Todo corre en su navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #fbfbfa; --papel: #ffffff; --tinta: #1a1a19; --suave: #5f5e5a; --linea: #e4e3df;
+    --bien: #1d6b3a; --bien-fondo: #edf6f0; --mal: #a3261b; --mal-fondo: #fbefed; --aviso: #7a5a00; --aviso-fondo: #fbf5e3;
+    --acento: #1f3a8a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #141413; --papel: #1c1c1b; --tinta: #ecebe7; --suave: #a3a29c; --linea: #2f2f2d;
+      --bien: #7fcf9b; --bien-fondo: #17271d; --mal: #f0938a; --mal-fondo: #2c1a18; --aviso: #e5c66a; --aviso-fondo: #2a2412;
+      --acento: #9db4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.55 Geist, system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .bajada { color: var(--suave); margin: 0 0 32px; }
+  form { display: grid; gap: 16px; background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 20px; }
+  .fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  label { display: block; font-weight: 500; font-size: 15px; margin-bottom: 6px; }
+  select, input[type=date], input[type=number] { width: 100%; padding: 9px 10px; font: 15px Geist, system-ui, sans-serif; color: var(--tinta);
+    background: var(--fondo); border: 1px solid var(--linea); border-radius: 7px; }
+  select:focus, input:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+  .casilla { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; }
+  .casilla input { margin-top: 4px; }
+  .casilla small { color: var(--suave); display: block; }
+  #resultado { margin-top: 24px; }
+  .veredicto { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  .veredicto code { font: 600 20px "Geist Mono", ui-monospace, monospace; }
+  .detalle { color: var(--suave); margin: 0 0 16px; }
+  .error { color: var(--mal); background: var(--mal-fondo); padding: 10px 14px; border-radius: 8px; }
+  .aviso { color: var(--aviso); background: var(--aviso-fondo); padding: 10px 14px; border-radius: 8px; margin: 8px 0; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { font-weight: 500; color: var(--suave); }
+  td.f { font-family: "Geist Mono", ui-monospace, monospace; white-space: nowrap; }
+  td small { color: var(--suave); display: block; }
+  td a { color: var(--suave); }
+  details { margin-top: 32px; }
+  summary { cursor: pointer; font-weight: 500; }
+  section.que { margin-top: 48px; border-top: 1px solid var(--linea); padding-top: 24px; font-size: 15px; }
+  section.que h2 { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+  footer { margin-top: 40px; font-size: 14px; color: var(--suave); }
+  footer a { color: var(--suave); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Días hábiles fiscales</h1>
+  <p class="bajada">Cuente un plazo fiscal en días hábiles conforme al artículo 12 del Código Fiscal de la Federación, con los días inhábiles y las vacaciones del SAT que publica la Resolución Miscelánea Fiscal. Le dice qué días no contó y por qué. Todo se calcula en su navegador.</p>
+
+  <form id="forma" autocomplete="off">
+    <div>
+      <label for="calculo">Qué quiere calcular</label>
+      <select id="calculo">
+        <option value="notificacion">Plazo que corre desde una notificación</option>
+        <option value="sumar">Sumar días hábiles a una fecha</option>
+        <option value="habil">¿Es día hábil?</option>
+        <option value="vence">Plazo que vence en una fecha (por ejemplo, el día 17)</option>
+      </select>
+    </div>
+    <div class="fila">
+      <div><label for="fecha" id="etiqueta-fecha">Fecha de la notificación</label><input type="date" id="fecha" value="2026-03-26" required></div>
+      <div id="caja-dias"><label for="dias">Días hábiles del plazo</label><input type="number" id="dias" min="0" max="2000" value="30"></div>
+    </div>
+    <label class="casilla"><input type="checkbox" id="declaracion"><span>Es plazo para presentar una declaración o pagar contribuciones<small>Las vacaciones generales del SAT sí cuentan como días hábiles para esos plazos (artículo 12, segundo párrafo).</small></span></label>
+    <label class="casilla" id="caja-banco" hidden><input type="checkbox" id="banco"><span>El pago se hace en un banco autorizado<small>Si el último día es viernes, se prorroga al siguiente día hábil (artículo 12, sexto párrafo).</small></span></label>
+  </form>
+
+  <div id="resultado" aria-live="polite"></div>
+
+  <details id="anio-detalle">
+    <summary>Días inhábiles de lunes a viernes en <span id="anio-titulo">2026</span></summary>
+    <div id="anio-tabla"></div>
+  </details>
+
+  <section class="que">
+    <h2>Qué toma en cuenta</h2>
+    <p>Sábados y domingos; los días del artículo 12 del CFF (1 de enero, primer lunes de febrero, tercer lunes de marzo, 1 y 5 de mayo, 16 de septiembre, tercer lunes de noviembre, 25 de diciembre y el 1 de diciembre de cada seis años con transmisión del Poder Ejecutivo); y los días inhábiles y periodos de vacaciones del SAT de la regla 2.1.6 de la RMF de 2022 a 2026, cada uno con su publicación en el DOF. Para un plazo desde una notificación, la notificación surte efectos el día hábil siguiente (artículo 135) y el plazo se cuenta a partir del día hábil que sigue.</p>
+    <h2>Qué no toma en cuenta</h2>
+    <p>Suspensiones de plazos por caso fortuito o fuerza mayor, días inhábiles de autoridades locales u otros tribunales, ni días que todavía no se publican: si la fecha cae en un año o periodo sin datos, se lo dice. No sustituye la revisión de quien firma.</p>
+  </section>
+
+  <footer>
+    Código abierto (MIT): <a href="https://github.com/Cumplida/dias-habiles-fiscales">github.com/Cumplida/dias-habiles-fiscales</a> · también como paquete para JavaScript y Python.<br>
+    Hecho por <a href="https://cumplida.com">Cumplida</a>, software para despachos contables.
+  </footer>
+</main>
+<script type="module">
+  import { esDiaHabil, plazoDesdeNotificacion, sumarDiasHabiles, vencimientoEnFecha, diasInhabiles } from './lib/dias-habiles-fiscales.js';
+  const $ = (id) => document.getElementById(id);
+  const salida = $('resultado');
+  const largo = new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const bonita = (f) => largo.format(new Date(f + 'T00:00:00Z'));
+
+  function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; }
+
+  function tablaDeDias(dias, soloEntreSemana) {
+    const filas = dias.filter((s) => !soloEntreSemana || !s.motivos.every((m) => m.tipo === 'sabado' || m.tipo === 'domingo'));
+    if (!filas.length) return null;
+    const t = el('table');
+    const cab = el('tr'); cab.append(el('th', '', 'Día'), el('th', '', 'Por qué no cuenta')); t.append(cab);
+    for (const s of filas) {
+      const tr = el('tr');
+      tr.append(el('td', 'f', s.fecha));
+      const td = el('td');
+      s.motivos.forEach((m, i) => {
+        if (i) td.append(el('br'));
+        td.append(document.createTextNode(m.descripcion));
+        const small = el('small', '', m.fundamento);
+        if (m.fuente) { small.append(document.createTextNode(' · ')); const a = el('a', '', 'DOF'); a.href = m.fuente; a.rel = 'noopener'; small.append(a); }
+        td.append(small);
+      });
+      tr.append(td); t.append(tr);
+    }
+    return t;
+  }
+
+  function ajustarForma() {
+    const c = $('calculo').value;
+    $('caja-dias').hidden = c === 'habil' || c === 'vence';
+    $('caja-banco').hidden = c !== 'vence';
+    $('etiqueta-fecha').textContent = { notificacion: 'Fecha de la notificación', sumar: 'Fecha de inicio (no se cuenta)', habil: 'Fecha', vence: 'Fecha en que vence' }[c];
+  }
+
+  function calcular() {
+    ajustarForma();
+    salida.replaceChildren();
+    const c = $('calculo').value;
+    const fecha = $('fecha').value;
+    const op = { modo: $('declaracion').checked ? 'declaracion' : 'tramite', pagoEnBanco: $('banco').checked };
+    if (!fecha) return;
+    try {
+      let r;
+      if (c === 'habil') {
+        r = esDiaHabil(fecha, op);
+        const v = el('p', 'veredicto'); v.append(document.createTextNode(r.habil ? 'Sí es día hábil' : 'No es día hábil'));
+        salida.append(v, el('p', 'detalle', bonita(r.fecha)));
+        const t = tablaDeDias([{ fecha: r.fecha, motivos: r.motivos }], false);
+        if (t && r.motivos.length) salida.append(t);
+      } else {
+        const dias = Number($('dias').value);
+        if (c === 'notificacion') r = plazoDesdeNotificacion(fecha, dias, op);
+        else if (c === 'sumar') r = sumarDiasHabiles(fecha, dias, op);
+        else r = vencimientoEnFecha(fecha, op);
+        const v = el('p', 'veredicto'); v.append(document.createTextNode('Vence el '), el('code', '', r.vence));
+        salida.append(v);
+        let det = bonita(r.vence) + '.';
+        if (c === 'notificacion') det = `La notificación surte efectos el ${bonita(r.surteEfectos)}; el plazo de ${r.dias} días hábiles se cuenta desde el día hábil siguiente. Vence el ${bonita(r.vence)}.`;
+        if (c === 'sumar') det = `${r.dias} días hábiles después del ${bonita(r.desde)}: ${bonita(r.vence)}.`;
+        if (c === 'vence') det = r.prorrogado ? `El ${bonita(r.fecha)} no es día hábil para este plazo; se prorroga al ${bonita(r.vence)}.` : `El ${bonita(r.fecha)} es día hábil; el plazo vence ese día.`;
+        salida.append(el('p', 'detalle', det));
+        const t = tablaDeDias(r.inhabilesSaltados, true);
+        if (t) { salida.append(el('p', '', 'Días entre semana que no se contaron:'), t); }
+      }
+      for (const a of r.avisos) salida.append(el('p', 'aviso', a));
+      pintarAnio(Number(fecha.slice(0, 4)), op);
+    } catch (e) {
+      salida.append(el('p', 'error', e.message));
+    }
+  }
+
+  function pintarAnio(anio, op) {
+    if (!(anio >= 1900 && anio <= 2200)) return;
+    $('anio-titulo').textContent = anio;
+    const r = diasInhabiles(anio, op);
+    const caja = $('anio-tabla'); caja.replaceChildren();
+    for (const a of r.avisos) caja.append(el('p', 'aviso', a));
+    const t = tablaDeDias(r.dias, false); if (t) caja.append(t);
+  }
+
+  ['calculo', 'fecha', 'dias', 'declaracion', 'banco'].forEach((id) => $(id).addEventListener('input', calcular));
+  $('forma').addEventListener('submit', (e) => { e.preventDefault(); calcular(); });
+  calcular();
+</script>
+</body>
+</html>
