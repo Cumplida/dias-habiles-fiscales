@@ -7,7 +7,7 @@ name = "dias-habiles-fiscales"
 version = "0.1.0"
 description = "Plazos fiscales de México en días hábiles conforme al artículo 12 del CFF, con los días inhábiles y vacaciones del SAT de la regla 2.1.6 de la RMF. Sin dependencias."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Cumplida", email = "hola@cumplida.com" }]
 keywords = ["dias habiles", "plazos", "sat", "mexico", "cff", "fiscal"]

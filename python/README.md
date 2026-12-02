@@ -2,7 +2,7 @@
 
 Plazos fiscales de México en días hábiles conforme al artículo 12 del Código Fiscal de la Federación, con los días
 inhábiles y las vacaciones del SAT de la regla 2.1.6 de la RMF (2022 a 2026, cada uno con su DOF). Dice qué días no
-contó y por qué. Sólo la biblioteca estándar; Python 3.9 o posterior.
+contó y por qué. Sólo la biblioteca estándar; Python 3.10 o posterior.
 
 ```python
 from dias_habiles_fiscales import plazo_desde_notificacion, es_dia_habil, vencimiento_en_fecha
