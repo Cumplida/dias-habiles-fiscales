@@ -33,13 +33,13 @@
     { "nombre": "Notificación en sábado", "fecha": "2026-03-28", "dias": 10, "surte_efectos": "2026-03-30", "vence": "2026-04-15" }
   ],
   "vencimiento_en_fecha": [
-    { "nombre": "Día 17 que cae en sábado (enero de 2026)", "fecha": "2026-01-17", "modo": "declaracion", "pago_en_banco": false, "vence": "2026-01-19", "prorrogado": true },
-    { "nombre": "Viernes, pago en banco: pasa al lunes aunque sea vacaciones del SAT", "fecha": "2026-07-17", "modo": "declaracion", "pago_en_banco": true, "vence": "2026-07-20", "prorrogado": true },
+    { "nombre": "Día 17 que cae en sábado (enero de 2026)", "fecha": "2026-01-17", "modo": "declaracion", "pago_en_banco": false, "vence": "2026-01-19", "prorrogado": true, "fundamento": "CFF, artículo 12, quinto párrafo" },
+    { "nombre": "Viernes, pago en banco: pasa al lunes aunque sea vacaciones del SAT", "fecha": "2026-07-17", "modo": "declaracion", "pago_en_banco": true, "vence": "2026-07-20", "prorrogado": true, "fundamento": "CFF, artículo 12, quinto párrafo", "fundamento_viernes": "Código Fiscal de la Federación, artículo 12, quinto párrafo" },
     { "nombre": "Viernes, sin pago en banco: no se mueve", "fecha": "2026-07-17", "modo": "declaracion", "pago_en_banco": false, "vence": "2026-07-17", "prorrogado": false },
     { "nombre": "Trámite que vence en las vacaciones de fin de año", "fecha": "2025-12-31", "modo": "tramite", "pago_en_banco": false, "vence": "2026-01-05", "prorrogado": true }
   ],
   "por_meses": [
-    { "nombre": "Un mes desde el 31 de enero: febrero no tiene 31", "desde": "2026-01-31", "meses": 1, "vence": "2026-03-02", "aviso_contiene": "cuarto párrafo" },
+    { "nombre": "Un mes desde el 31 de enero: febrero no tiene 31", "desde": "2026-01-31", "meses": 1, "vence": "2026-03-02", "aviso_contiene": "cuarto párrafo", "fundamento": "CFF, artículo 12, cuarto y quinto párrafos" },
     { "nombre": "Un mes desde el 15 de marzo", "desde": "2026-03-15", "meses": 1, "vence": "2026-04-15" },
     { "nombre": "Un año desde el 29 de febrero de 2024", "desde": "2024-02-29", "meses": 12, "vence": "2025-03-03", "aviso_contiene": "cuarto párrafo" }
   ],

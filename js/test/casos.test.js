@@ -54,6 +54,11 @@ for (const c of casos.vencimiento_en_fecha) {
     const r = lib.vencimientoEnFecha(c.fecha, { modo: c.modo, pagoEnBanco: c.pago_en_banco });
     assert.equal(r.vence, c.vence);
     assert.equal(r.prorrogado, c.prorrogado);
+    if (c.fundamento) assert.equal(r.fundamento, c.fundamento);
+    if (c.fundamento_viernes) {
+      const viernes = r.inhabilesSaltados.flatMap((s) => s.motivos).find((m) => m.tipo === 'viernes_pago_en_banco');
+      assert.equal(viernes.fundamento, c.fundamento_viernes);
+    }
   });
 }
 
@@ -61,6 +66,7 @@ for (const c of casos.por_meses) {
   test(`Por meses: ${c.nombre}`, () => {
     const r = lib.vencimientoPorMeses(c.desde, c.meses);
     assert.equal(r.vence, c.vence);
+    if (c.fundamento) assert.equal(r.fundamento, c.fundamento);
     aviso(r, c);
   });
 }

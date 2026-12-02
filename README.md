@@ -118,7 +118,7 @@ Textos leídos el 1 de diciembre de 2026 en la [Biblioteca fiscal de Cumplida](h
   lunes de marzo, el 1 y el 5 de mayo, el 16 de septiembre, el tercer lunes de noviembre, el 1 de diciembre de cada
   seis años cuando corresponde a la transmisión del Poder Ejecutivo y el 25 de diciembre. Segundo párrafo: tampoco los
   días de vacaciones generales de las autoridades fiscales, salvo en plazos para presentar declaraciones y pagar
-  contribuciones. Cuarto párrafo: plazos por mes o año. Sexto párrafo: si el último día es inhábil, se prorroga al
+  contribuciones. Cuarto párrafo: plazos por mes o año. Quinto párrafo: si el último día es inhábil, se prorroga al
   siguiente día hábil; y si es viernes y el pago se hace en una institución de crédito, también.
 - **Código Fiscal de la Federación, artículo 135**: las notificaciones surten efectos al día hábil siguiente.
 - **Resolución Miscelánea Fiscal, regla 2.1.6**, cada versión de 2022 a 2026 (la biblioteca registra 28 versiones

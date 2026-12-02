@@ -84,9 +84,9 @@ export declare function contarDiasHabiles(desde: Fecha, hasta: Fecha, opciones?:
 };
 /** Plazo desde una notificación: surte efectos el día hábil siguiente (CFF 135) y se cuenta desde el hábil siguiente. */
 export declare function plazoDesdeNotificacion(fechaDeNotificacion: Fecha, dias: number, opciones?: Opciones): ResultadoNotificacion;
-/** Plazo que termina en una fecha determinada: si es inhábil, el siguiente hábil (CFF 12, sexto párrafo). */
+/** Plazo que termina en una fecha determinada: si es inhábil, el siguiente hábil (CFF 12, quinto párrafo). */
 export declare function vencimientoEnFecha(fecha: Fecha, opciones?: Opciones & { pagoEnBanco?: boolean }): ResultadoVencimiento;
-/** Plazo fijado por meses (o años, en múltiplos de 12) (CFF 12, cuarto y sexto párrafos). */
+/** Plazo fijado por meses (o años, en múltiplos de 12) (CFF 12, cuarto y quinto párrafos). */
 export declare function vencimientoPorMeses(desde: Fecha, meses: number, opciones?: Opciones): ResultadoVencimiento & { desde: Fecha; meses: number };
 /** Los días de lunes a viernes que no se cuentan en un año. */
 export declare function diasInhabiles(anio: number, opciones?: Opciones): {

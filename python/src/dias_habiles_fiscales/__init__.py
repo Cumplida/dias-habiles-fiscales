@@ -218,7 +218,7 @@ def plazo_desde_notificacion(fecha_de_notificacion: str, dias: int, modo: str = 
 
 def vencimiento_en_fecha(fecha: str, modo: str = "tramite", pago_en_banco: bool = False,
                          dias_inhabiles_adicionales=None) -> Dict[str, Any]:
-    """Plazo que termina en una fecha determinada: si es inhábil, se prorroga al siguiente hábil (CFF 12, sexto párrafo).
+    """Plazo que termina en una fecha determinada: si es inhábil, se prorroga al siguiente hábil (CFF 12, quinto párrafo).
 
     Con ``pago_en_banco``, también se prorroga cuando es viernes (mismo párrafo).
     """
@@ -231,17 +231,17 @@ def vencimiento_en_fecha(fecha: str, modo: str = "tramite", pago_en_banco: bool 
         saltados.append({"fecha": fecha, "motivos": [{
             "tipo": "viernes_pago_en_banco",
             "descripcion": "Viernes, último día para pagar en una institución de crédito autorizada",
-            "fundamento": "Código Fiscal de la Federación, artículo 12, sexto párrafo",
+            "fundamento": "Código Fiscal de la Federación, artículo 12, quinto párrafo",
         }]})
         inicio = d + _UN_DIA
     v = _siguiente_habil(inicio, op, saltados, avisos)
     return {"fecha": fecha, "vence": v.isoformat(), "dia_de_la_semana": _NOMBRES_DIA[v.weekday()],
             "prorrogado": v != d, "inhabiles_saltados": saltados, "avisos": _unicos(avisos),
-            "fundamento": "CFF, artículo 12, sexto párrafo"}
+            "fundamento": "CFF, artículo 12, quinto párrafo"}
 
 
 def vencimiento_por_meses(desde: str, meses: int, modo: str = "tramite", dias_inhabiles_adicionales=None) -> Dict[str, Any]:
-    """Plazo fijado por meses (o años: 12, 24… meses), conforme al artículo 12, cuarto y sexto párrafos, del CFF."""
+    """Plazo fijado por meses (o años: 12, 24… meses), conforme al artículo 12, cuarto y quinto párrafos, del CFF."""
     if not isinstance(meses, int) or isinstance(meses, bool) or meses < 1:
         raise ValueError(f"Los meses deben ser un entero positivo; se recibió «{meses}».")
     inicio = _a_dia(desde, "fecha de inicio")
@@ -259,7 +259,7 @@ def vencimiento_por_meses(desde: str, meses: int, modo: str = "tramite", dias_in
     r = vencimiento_en_fecha(base, modo, False, dias_inhabiles_adicionales)
     r.update({"desde": desde, "meses": meses, "fecha": base,
               "avisos": _unicos([nota] + r["avisos"]) if nota else r["avisos"],
-              "fundamento": "CFF, artículo 12, cuarto y sexto párrafos"})
+              "fundamento": "CFF, artículo 12, cuarto y quinto párrafos"})
     return r
 
 

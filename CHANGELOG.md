@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## Sin publicar
 
+### Corregido
+
+- La prórroga al día hábil siguiente (también la del viernes con pago en banco) está en el **quinto** párrafo del artículo 12 del CFF, no en el sexto: el artículo vigente desde el 1 de enero de 2022 (DOF del 12 de noviembre de 2021) tiene siete párrafos y ése es el quinto. Se corrige en los fundamentos que devuelven `vencimientoEnFecha` y `vencimientoPorMeses` (y sus equivalentes de Python), en el README y en la página; `casos.json` lo prueba.
+
 ## [0.1.0] — 2026-12-01
 
 Primera versión.

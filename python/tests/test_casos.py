@@ -56,12 +56,19 @@ class Pruebas(unittest.TestCase):
                 r = lib.vencimiento_en_fecha(c["fecha"], modo=c["modo"], pago_en_banco=c["pago_en_banco"])
                 self.assertEqual(r["vence"], c["vence"])
                 self.assertEqual(r["prorrogado"], c["prorrogado"])
+                if "fundamento" in c:
+                    self.assertEqual(r["fundamento"], c["fundamento"])
+                if "fundamento_viernes" in c:
+                    viernes = [m for s in r["inhabiles_saltados"] for m in s["motivos"] if m["tipo"] == "viernes_pago_en_banco"]
+                    self.assertEqual(viernes[0]["fundamento"], c["fundamento_viernes"])
 
     def test_por_meses(self):
         for c in CASOS["por_meses"]:
             with self.subTest(c["nombre"]):
                 r = lib.vencimiento_por_meses(c["desde"], c["meses"])
                 self.assertEqual(r["vence"], c["vence"])
+                if "fundamento" in c:
+                    self.assertEqual(r["fundamento"], c["fundamento"])
                 self.aviso(r, c)
 
     def test_inhabiles_entre_semana(self):
